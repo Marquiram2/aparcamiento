@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class Main {
 
     static final int PLANTAS = 3;
-    static final int PLAZAS = 4;
+    static final int PLAZAS = 5;
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
