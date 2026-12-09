@@ -11,6 +11,7 @@ public class Main {
 
         leerEstadoPlazas(aparcamiento, teclado);
         mostrarEstadoPlantas(aparcamiento);
+        mostrarTotales(aparcamiento);
     }
 
     
@@ -40,5 +41,21 @@ public class Main {
             }
             System.out.println("-> plazas libres: " + libres);
         }
+    }
+
+        static void mostrarTotales(int[][] aparcamiento) {
+        int libres = 0;
+        int ocupadas = 0;
+        for (int planta = 0; planta < PLANTAS; planta++) {
+            for (int plaza = 0; plaza < PLAZAS; plaza++) {
+                if (aparcamiento[planta][plaza] == 0) {
+                    libres++;
+                } else {
+                    ocupadas++;
+                }
+            }
+        }
+        System.out.println("Total de plazas libres: " + libres);
+        System.out.println("Total de plazas ocupadas: " + ocupadas);
     }
 }
