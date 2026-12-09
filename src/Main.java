@@ -10,8 +10,10 @@ public class Main {
         int[][] aparcamiento = new int[PLANTAS][PLAZAS];
 
         leerEstadoPlazas(aparcamiento, teclado);
+        mostrarEstadoPlantas(aparcamiento);
     }
 
+    
     static void leerEstadoPlazas(int[][] aparcamiento, Scanner teclado) {
         for (int planta = 0; planta < PLANTAS; planta++) {
             for (int plaza = 0; plaza < PLAZAS; plaza++) {
@@ -23,6 +25,20 @@ public class Main {
                 } while (estado != 0 && estado != 1);
                 aparcamiento[planta][plaza] = estado;
             }
+        }
+    }
+
+        static void mostrarEstadoPlantas(int[][] aparcamiento) {
+        for (int planta = 0; planta < PLANTAS; planta++) {
+            int libres = 0;
+            System.out.print("Planta " + (planta + 1) + ": ");
+            for (int plaza = 0; plaza < PLAZAS; plaza++) {
+                System.out.print(aparcamiento[planta][plaza] + " ");
+                if (aparcamiento[planta][plaza] == 0) {
+                    libres++;
+                }
+            }
+            System.out.println("-> plazas libres: " + libres);
         }
     }
 }
