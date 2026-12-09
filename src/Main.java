@@ -12,6 +12,7 @@ public class Main {
         leerEstadoPlazas(aparcamiento, teclado);
         mostrarEstadoPlantas(aparcamiento);
         mostrarTotales(aparcamiento);
+        mostrarPlantaConMasLibres(aparcamiento);
     }
 
     
@@ -57,5 +58,24 @@ public class Main {
         }
         System.out.println("Total de plazas libres: " + libres);
         System.out.println("Total de plazas ocupadas: " + ocupadas);
+ 
+    }
+        static void mostrarPlantaConMasLibres(int[][] aparcamiento) {
+        int plantaMejor = 0;
+        int maxLibres = -1;
+        for (int planta = 0; planta < PLANTAS; planta++) {
+            int libres = 0;
+            for (int plaza = 0; plaza < PLAZAS; plaza++) {
+                if (aparcamiento[planta][plaza] == 0) {
+                    libres++;
+                }
+            }
+            if (libres > maxLibres) {
+                maxLibres = libres;
+                plantaMejor = planta;
+            }
+        }
+        System.out.println("La planta con más plazas libres es la " + (plantaMejor + 1)
+                + " (" + maxLibres + " libres)");
     }
 }
